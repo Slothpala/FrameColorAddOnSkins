@@ -4,6 +4,7 @@
 ## Title: FrameColor AddOnSkins
 ## Author: Slothpala
 ## Dependencies: FrameColor
+## OptionalDeps: Dominos
 ## IconTexture: Interface\AddOns\FrameColor\Assets\SecondaryIcon.tga
 
 embeds.xml
