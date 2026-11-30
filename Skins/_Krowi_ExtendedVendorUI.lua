@@ -1,6 +1,14 @@
+local _, private = ...
+
+if not private.isAPICompatible then
+  return
+end
+
 if not C_AddOns.DoesAddOnExist("Krowi_ExtendedVendorUI") then
   return
 end
+
+local API = private.API
 
 -- Specify the options.
 local options = {
@@ -11,7 +19,11 @@ local options = {
   followSkin = "_MerchantFrame",
 }
 
-local skin = {}
+-- Register the skin.
+local skin, success = API.RegisterSkin(options)
+if not success then
+  return
+end
 
 function skin:OnEnable()
   local bordersColor = self:GetLeaderColor("borders")
@@ -32,7 +44,7 @@ function skin:Apply(bordersColor, controlsColor, desaturation)
     KrowiEVU_BottomExtensionRightBorder,
   }) do
     texture:SetDesaturation(desaturation)
-    texture:SetVertexColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+    texture:SetVertexColor(unpack(bordersColor))
   end
 
   -- Controls.
@@ -56,7 +68,7 @@ function skin:Apply(bordersColor, controlsColor, desaturation)
     KrowiEVU_FilterButtonTopLeft,
   }) do
     texture:SetDesaturation(desaturation)
-    texture:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+    texture:SetVertexColor(unpack(controlsColor))
   end
 
   for _, box in pairs({
@@ -65,6 +77,3 @@ function skin:Apply(bordersColor, controlsColor, desaturation)
     self:SkinBox(box, controlsColor, desaturation)
   end
 end
-
--- Register the Skin
-FrameColor.API:RegisterSkin(skin, options)

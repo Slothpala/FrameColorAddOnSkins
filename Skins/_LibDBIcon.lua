@@ -1,5 +1,11 @@
 local _, private = ...
 
+if not private.isAPICompatible then
+  return
+end
+
+local API = private.API
+
 -- Specify the options.
 local options = {
   name = "_LibDBIcon",
@@ -10,12 +16,16 @@ local options = {
     ["main"] = {
       order = 1,
       name = "",
-      rgbaValues = private.colors.default.main,
+      rgbaValues = API.GetDefaultColor("main"),
     },
   },
 }
 
-local skin = {}
+-- Register the skin.
+local skin, success = API.RegisterSkin(options)
+if not success then
+  return
+end
 
 function skin:OnEnable()
   self:Apply(self:GetColor("main"), 1)
@@ -37,7 +47,7 @@ function skin:Apply(mainColor, desaturation)
     for _, child in pairs({ button:GetRegions() }) do
       if child:GetDrawLayer() == "OVERLAY" then
         child:SetDesaturation(desaturation)
-        child:SetVertexColor(mainColor[1], mainColor[2], mainColor[3], mainColor[4])
+        child:SetVertexColor(unpack(mainColor))
       end
     end
   end
@@ -56,6 +66,3 @@ function skin:Apply(mainColor, desaturation)
     lib.UnregisterCallback("FrameColor", "LibDBIcon_IconCreated")
   end
 end
-
--- Register the Skin
-FrameColor.API:RegisterSkin(skin, options)

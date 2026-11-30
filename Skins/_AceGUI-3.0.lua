@@ -1,5 +1,11 @@
 local _, private = ...
 
+if not private.isAPICompatible then
+  return
+end
+
+local API = private.API
+
 -- Specify the options.
 local options = {
   name = "_AceGUI-3.0",
@@ -10,33 +16,36 @@ local options = {
     ["main"] = {
       order = 1,
       name = "",
-      rgbaValues = private.colors.default.main,
+      rgbaValues = API.GetDefaultColor("main"),
     },
     ["background"] = {
       order = 2,
       name = "",
-      rgbaValues = private.colors.default.background,
+      rgbaValues = API.GetDefaultColor("background"),
     },
     ["borders"] = {
       order = 3,
       name = "",
-      rgbaValues = private.colors.default.borders,
+      rgbaValues = API.GetDefaultColor("borders"),
     },
     ["controls"] = {
       order = 4,
       name = "",
-      rgbaValues = private.colors.default.controls,
+      rgbaValues = API.GetDefaultColor("controls"),
     },
     ["tabs"] = {
       order = 5,
       name = "",
-      rgbaValues = private.colors.default.tabs,
+      rgbaValues = API.GetDefaultColor("tabs"),
     },
   },
 }
 
--- Register the Skin
-local skin = {}
+-- Register the skin.
+local skin, success = API.RegisterSkin(options)
+if not success then
+  return
+end
 
 local origRegisterAsContainer
 local origRegisterAsWidget
@@ -98,19 +107,19 @@ function skin:Apply()
   -- Container callbacks.
   local containerCallbacks = {
     ["Frame"] = function(container)
-      --container.frame:SetBackdropBorderColor(mainColor[1], mainColor[2], mainColor[3], mainColor[4])
-      container.statustext:GetParent():SetBackdropBorderColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      --container.frame:SetBackdropBorderColor(unpack(mainColor))
+      container.statustext:GetParent():SetBackdropBorderColor(unpack(bordersColor))
 
       for _, v in pairs ({ container.frame:GetRegions() }) do
         if v:IsObjectType("Texture") then
           v:SetDesaturation(1)
-          v:SetVertexColor(mainColor[1], mainColor[2], mainColor[3], mainColor[4])
+          v:SetVertexColor(unpack(mainColor))
         end
       end
     end,
 
     ["TabGroup"] = function(container)
-      container.border:SetBackdropBorderColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      container.border:SetBackdropBorderColor(unpack(bordersColor))
 
       if not origCreateTab_FromTabGroupContainer then
         origCreateTab_FromTabGroupContainer = container.CreateTab
@@ -128,7 +137,7 @@ function skin:Apply()
           "RightDisabled",
         }) do
           tab[region]:SetDesaturation(1)
-          tab[region]:SetVertexColor(tabsColor[1], tabsColor[2], tabsColor[3], tabsColor[4])
+          tab[region]:SetVertexColor(unpack(tabsColor))
         end
 
         return tab
@@ -136,12 +145,12 @@ function skin:Apply()
     end,
 
     ["TreeGroup"] = function(container)
-      container.treeframe:SetBackdropBorderColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
-      container.border:SetBackdropBorderColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      container.treeframe:SetBackdropBorderColor(unpack(bordersColor))
+      container.border:SetBackdropBorderColor(unpack(bordersColor))
     end,
 
     ["InlineGroup"] = function(container)
-      container.content:GetParent():SetBackdropBorderColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      container.content:GetParent():SetBackdropBorderColor(unpack(bordersColor))
     end,
   }
 
@@ -162,16 +171,16 @@ function skin:Apply()
         "Right"
       }) do
         widget.dropdown[region]:SetDesaturation(1)
-        widget.dropdown[region]:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+        widget.dropdown[region]:SetVertexColor(unpack(controlsColor))
       end
     end,
 
     ["Dropdown-Pullout"] = function(widget)
-      widget.frame:SetBackdropBorderColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+      widget.frame:SetBackdropBorderColor(unpack(controlsColor))
     end,
 
     ["Slider"] = function(widget)
-      widget.slider:SetBackdropBorderColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+      widget.slider:SetBackdropBorderColor(unpack(controlsColor))
     end,
 
     ["EditBox"] = function(widget)
@@ -181,19 +190,19 @@ function skin:Apply()
         "Right"
       }) do
         widget.editbox[region]:SetDesaturation(1)
-        widget.editbox[region]:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+        widget.editbox[region]:SetVertexColor(unpack(controlsColor))
       end
     end,
 
     ["MultiLineEditBox"] = function(widget)
-      widget.scrollBG:SetBackdropBorderColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+      widget.scrollBG:SetBackdropBorderColor(unpack(controlsColor))
     end,
 
     ["Heading"] = function(widget)
       widget.left:SetDesaturation(1)
-      widget.left:SetVertexColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      widget.left:SetVertexColor(unpack(bordersColor))
       widget.right:SetDesaturation(1)
-      widget.right:SetVertexColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      widget.right:SetVertexColor(unpack(bordersColor))
     end,
 
     ["LSM30_Font"] = function(widget)
@@ -203,7 +212,7 @@ function skin:Apply()
         "DRight"
       }) do
         widget.frame[region]:SetDesaturation(1)
-        widget.frame[region]:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+        widget.frame[region]:SetVertexColor(unpack(controlsColor))
       end
     end,
 
@@ -214,7 +223,7 @@ function skin:Apply()
         "DRight"
       }) do
         widget.frame[region]:SetDesaturation(1)
-        widget.frame[region]:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+        widget.frame[region]:SetVertexColor(unpack(controlsColor))
       end
     end,
 
@@ -225,7 +234,7 @@ function skin:Apply()
         "DRight"
       }) do
         widget.frame[region]:SetDesaturation(1)
-        widget.frame[region]:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+        widget.frame[region]:SetVertexColor(unpack(controlsColor))
       end
     end,
 
@@ -236,20 +245,20 @@ function skin:Apply()
         "DRight"
       }) do
         widget.frame[region]:SetDesaturation(1)
-        widget.frame[region]:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+        widget.frame[region]:SetVertexColor(unpack(controlsColor))
       end
     end,
 
     ["SFX-Header"] = function(widget)
       widget.Left:SetDesaturation(1)
-      widget.Left:SetVertexColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      widget.Left:SetVertexColor(unpack(bordersColor))
       widget.Right:SetDesaturation(1)
-      widget.Right:SetVertexColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      widget.Right:SetVertexColor(unpack(bordersColor))
     end,
 
     ["SFX-Header-II"] = function(widget)
       widget.Border:SetDesaturation(1)
-      widget.Border:SetVertexColor(bordersColor[1], bordersColor[2], bordersColor[3], bordersColor[4])
+      widget.Border:SetVertexColor(unpack(bordersColor))
     end,
   }
 
@@ -282,10 +291,7 @@ function skin:Apply()
   local lib_AGSMW = LibStub("AceGUISharedMediaWidgets-1.0", true)
   if lib_AGSMW then
     local frame = lib_AGSMW:GetDropDownFrame()
-    frame:SetBackdropBorderColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+    frame:SetBackdropBorderColor(unpack(controlsColor))
     lib_AGSMW:ReturnDropDownFrame(frame)
   end
 end
-
--- Register the Skin
-FrameColor.API:RegisterSkin(skin, options)

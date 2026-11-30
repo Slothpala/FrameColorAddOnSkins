@@ -1,8 +1,14 @@
+local _, private = ...
+
+if not private.isAPICompatible then
+  return
+end
+
 if not C_AddOns.IsAddOnLoaded("Bartender4") then
   return
 end
 
-local _, private = ...
+local API = private.API
 
 -- Specify the options.
 local options = {
@@ -14,12 +20,16 @@ local options = {
     ["main"] = {
       name = "",
       order = 1,
-      rgbaValues = private.colors.default.main,
+      rgbaValues = API.GetDefaultColor("main"),
     }
   },
 }
 
-local skin = {}
+-- Register the skin.
+local skin, success = API.RegisterSkin(options, true)
+if not success then
+  return
+end
 
 function skin:OnEnable()
   self:Apply(self:GetColor("main"), 1)
@@ -41,9 +51,6 @@ function skin:Apply(color, desaturation)
 
   for _, texture in pairs(textures) do
     texture:SetDesaturation(desaturation)
-    texture:SetVertexColor(color[1], color[2], color[3], color[4])
+    texture:SetVertexColor(unpack(color))
   end
 end
-
--- Register the Skin
-FrameColor.API:RegisterSkin(skin, options, true)

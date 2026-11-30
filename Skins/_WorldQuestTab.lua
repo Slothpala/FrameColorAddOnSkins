@@ -1,6 +1,14 @@
+local _, private = ...
+
+if not private.isAPICompatible then
+  return
+end
+
 if not C_AddOns.DoesAddOnExist("WorldQuestTab") then
   return
 end
+
+local API = private.API
 
 -- Specify the options.
 local options = {
@@ -11,7 +19,11 @@ local options = {
   followSkin = "_WorldMapFrame",
 }
 
-local skin = {}
+-- Register the skin.
+local skin, success = API.RegisterSkin(options)
+if not success then
+  return
+end
 
 function skin:OnEnable()
   local tabsColor = self:GetLeaderColor("tabs")
@@ -37,7 +49,7 @@ function skin:Apply(tabsColor, controlsColor, desaturation)
     WQT_ListContainer.FilterDropdown.Background,
   }) do
     texture:SetDesaturation(desaturation)
-    texture:SetVertexColor(controlsColor[1], controlsColor[2], controlsColor[3], controlsColor[4])
+    texture:SetVertexColor(unpack(controlsColor))
   end
 
   -- Tabs.
@@ -45,9 +57,6 @@ function skin:Apply(tabsColor, controlsColor, desaturation)
     WQT_QuestMapTab.Background
   }) do
     texture:SetDesaturation(desaturation)
-    texture:SetVertexColor(tabsColor[1], tabsColor[2], tabsColor[3], tabsColor[4])
+    texture:SetVertexColor(unpack(tabsColor))
   end
 end
-
--- Register the Skin
-FrameColor.API:RegisterSkin(skin, options)

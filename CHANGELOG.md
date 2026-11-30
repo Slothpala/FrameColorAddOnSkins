@@ -1,4 +1,18 @@
 # **Changelog**
+## Version [1.2.0] - 2026-11-30
+#### Changed
+* Ported all skins to the reworked FrameColor API (API version 1, FrameColor 4.11.0 or newer):
+  * Skins are registered with FrameColor.API.RegisterSkin(options, isReplacement) and OnEnable / OnDisable are defined on the returned skin.
+  * Default colors come from FrameColor.API.GetDefaultColor(key) instead of an own copy of the color table.
+  * The defaults are no longer updated manually, RegisterSkin does that now (FrameColor.API:UpdateDefaults was removed from the API).
+* Init.lua -> checks FrameColor.API.VERSION. With an incompatible FrameColor version no skins are registered and a message is printed in chat.
+* Skins -> colors are now passed with unpack(color) instead of color[1], color[2], color[3], color[4].
+#### Fixed
+* _Krowi_ExtendedVendorUI, Bartender4 / Dominos _ActionBar1 -> the skin files were loaded twice. With the new API this would print a "name is already registered" error.
+#### Removed
+* FrameColorAddOnSkins.lua -> no longer needed.
+* Removed the Baganator skin (_BaganatorBlizzardTheme).
+
 ## Version [1.1.3] - 2026-08-09
 #### Updated
 * Interface version to 120100.
