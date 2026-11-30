@@ -1,4 +1,5 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
   <!-- Skins that are loaded on Retail and WoW Forever. -->
+  <Include file="Bartender4\Skins_Bartender4.xml"/>
   <Include file="Dominos\Skins_Dominos.xml"/>
 </Ui>

@@ -1,4 +1,5 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Script file="BartenderSkinUtil.lua"/>
   <Script file="_ActionBar1.lua"/>
   <Script file="_ActionBar2.lua"/>
   <Script file="_ActionBar3.lua"/>

@@ -2,7 +2,6 @@
   <!-- Skins that are only loaded on Retail (FrameColorAddOnSkins.toc). -->
   <Script file="_AceGUI-3.0.lua"/>
   <Script file="_LibDBIcon.lua"/>
-  <Include file="Bartender4\Skins_Bartender4.xml"/>
   <Script file="_Krowi_ExtendedVendorUI.lua"/>
   <Script file="_WorldQuestTab.lua"/>
 </Ui>
