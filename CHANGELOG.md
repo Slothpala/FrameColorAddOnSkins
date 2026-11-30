@@ -1,6 +1,9 @@
 # **Changelog**
 ## Version [1.2.0] - 2026-11-30
 #### Changed
+* Split the skins by client like FrameColor: Skins\_shared_ (Retail and WoW Forever), Skins\_retail_ and Skins\_camelot_.
+  * FrameColorAddOnSkins.toc (Retail) loads _shared_ and _retail_, the new FrameColorAddOnSkins_Camelot.toc (WoW Forever) loads _shared_ and _camelot_.
+  * All existing skins were developed for Retail and are therefore only loaded on Retail for now. They are moved to _shared_ once they are checked on WoW Forever.
 * Ported all skins to the reworked FrameColor API (API version 1, FrameColor 4.11.0 or newer):
   * Skins are registered with FrameColor.API.RegisterSkin(options, isReplacement) and OnEnable / OnDisable are defined on the returned skin.
   * Default colors come from FrameColor.API.GetDefaultColor(key) instead of an own copy of the color table.
@@ -8,6 +11,7 @@
 * Init.lua -> checks FrameColor.API.VERSION. With an incompatible FrameColor version no skins are registered and a message is printed in chat.
 * Skins -> colors are now passed with unpack(color) instead of color[1], color[2], color[3], color[4].
 #### Fixed
+* FrameColorAddOnSkins.toc -> 120100 was in the X-Curse-Project-ID line instead of the Interface line.
 * _Krowi_ExtendedVendorUI, Bartender4 / Dominos _ActionBar1 -> the skin files were loaded twice. With the new API this would print a "name is already registered" error.
 #### Removed
 * FrameColorAddOnSkins.lua -> no longer needed.

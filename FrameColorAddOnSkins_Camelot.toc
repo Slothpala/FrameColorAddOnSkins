@@ -1,0 +1,14 @@
+## X-Curse-Project-ID: 1220160
+## Interface: 16001
+## Version: @project-version@
+## Title: FrameColor AddOnSkins
+## Author: Slothpala
+## Dependencies: FrameColor
+## IconTexture: Interface\AddOns\FrameColor\Assets\SecondaryIcon.tga
+
+embeds.xml
+
+Init.lua
+
+Skins\_shared_\shared_skins.xml
+Skins\_camelot_\camelot_skins.xml

@@ -1,5 +1,5 @@
-## X-Curse-Project-ID: 1220160, 120100
-## Interface: 120007
+## X-Curse-Project-ID: 1220160
+## Interface: 120007, 120100
 ## Version: @project-version@
 ## Title: FrameColor AddOnSkins
 ## Author: Slothpala
@@ -10,4 +10,5 @@ embeds.xml
 
 Init.lua
 
-Skins\Skins.xml
+Skins\_shared_\shared_skins.xml
+Skins\_retail_\retail_skins.xml
