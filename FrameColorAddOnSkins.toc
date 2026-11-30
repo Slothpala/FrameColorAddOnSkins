@@ -4,7 +4,7 @@
 ## Title: FrameColor AddOnSkins
 ## Author: Slothpala
 ## Dependencies: FrameColor
-## OptionalDeps: Bartender4, Dominos
+## OptionalDeps: Bartender4, Dominos, EllesmereUI, EllesmereUIUnitFrames, EllesmereUIActionBars, EllesmereUIResourceBars
 ## IconTexture: Interface\AddOns\FrameColor\Assets\SecondaryIcon.tga
 
 embeds.xml
