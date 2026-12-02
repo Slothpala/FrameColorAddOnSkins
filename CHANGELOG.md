@@ -1,4 +1,9 @@
 # **Changelog**
+## Version [1.3.1] - 2026-12-02
+#### Updated
+* Interface version to 120107.
+* FrameColorAddOnSkins.toc -> added the missing interface version 120105.
+
 ## Version [1.3.0] - 2026-11-30
 #### Added
 * EllesmereUI -> new skins for the unit frames, resource bars and action bars of EllesmereUI (Retail and WoW Forever, new EllesmereUISkinUtil.lua shared by all EllesmereUI skins).

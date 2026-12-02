@@ -1,5 +1,5 @@
 ## X-Curse-Project-ID: 1220160
-## Interface: 120007, 120100
+## Interface: 120007, 120100, 120105, 120107
 ## Version: @project-version@
 ## Title: FrameColor AddOnSkins
 ## Author: Slothpala
